@@ -117,12 +117,12 @@
             </div>
             <h3 id="weather-title">ESP32 Wi-Fi Weather Station</h3>
             <p class="project-problem">Making sensor data useful beyond the serial monitor.</p>
-            <p>ESP32 firmware samples a DHT22, computes environmental readings and device diagnostics, then sends structured telemetry over Wi-Fi to a Flask API. SQLite persists each reading and a browser dashboard presents current conditions, trends, and error states.</p>
+            <p>ESP32 firmware samples a DHT22, computes environmental readings and device diagnostics, then sends structured telemetry over Wi-Fi to a Flask API. SQLite persists each reading and the browser dashboard presents current conditions, trends, connection failures, and sensor freshness.</p>
 
             <dl class="decision-list">
               <div>
                 <dt>Edge</dt>
-                <dd>C++ firmware handles sampling, derived values, Wi-Fi state, and JSON payloads.</dd>
+                <dd>C++ firmware sends temperature, humidity, RSSI, and uptime in JSON without fabricating a board-voltage reading.</dd>
               </div>
               <div>
                 <dt>Service</dt>
@@ -130,7 +130,7 @@
               </div>
               <div>
                 <dt>Interface</dt>
-                <dd>The dashboard aligns its refresh interval with the sensor polling loop and reports connection failures.</dd>
+                <dd>Reading age now drives explicit LIVE, STALE, and OFFLINE states, while backend failures surface separately.</dd>
               </div>
             </dl>
 
@@ -139,10 +139,129 @@
           </div>
 
           <figure class="project-figure project-figure--dashboard">
-            <img src="assets/images/weather-dashboard.png" alt="ESP32 weather station dashboard showing live temperature, humidity, Wi-Fi signal, voltage, and uptime readings" width="1083" height="688" loading="lazy" decoding="async">
+            <img src="assets/images/weather-dashboard.png" alt="ESP32 weather station dashboard showing temperature, humidity, Wi-Fi signal, uptime, and device status" width="1083" height="688" loading="lazy" decoding="async">
             <figcaption>Live telemetry dashboard · actual project interface</figcaption>
           </figure>
         </article>
+
+
+        <article class="feature feature--processor" aria-labelledby="processor-title" data-reveal>
+          <div class="feature-copy">
+            <div class="project-meta">
+              <span>Hardware &amp; Architecture</span>
+              <span>SystemVerilog · RISC-V</span>
+            </div>
+            <h3 id="processor-title">Single-Cycle RV32I Processor</h3>
+            <p class="project-problem">Building a CPU small enough to explain and rigorous enough to verify end to end.</p>
+            <p>An educational 32-bit single-cycle processor implementing a seven-instruction RV32I subset: ADD, SUB, ADDI, LW, SW, BEQ, and JAL. The RTL separates decode, immediate generation, register-file access, ALU execution, memory, writeback, and next-PC control. It is intentionally a verified subset rather than a claim of full RV32I compliance.</p>
+
+            <dl class="decision-list">
+              <div>
+                <dt>Datapath</dt>
+                <dd>Combinational decode, register reads, ALU, data reads, writeback, and next-PC selection feed sequential state updates on the rising edge.</dd>
+              </div>
+              <div>
+                <dt>Control</dt>
+                <dd>Unsupported encodings and invalid word accesses suppress state writes and freeze the PC instead of silently producing undefined behavior.</dd>
+              </div>
+              <div>
+                <dt>Verification</dt>
+                <dd>Independent Python encoders support self-checking unit and integration tests in Icarus Verilog, with instruction traces and VCD waveforms.</dd>
+              </div>
+            </dl>
+
+            <p class="project-stack">SystemVerilog · RISC-V RV32I · Icarus Verilog · Python · Make</p>
+            <a class="project-link" href="https://github.com/edub966/single-cycle-RV32I-processor" target="_blank" rel="noreferrer">View repository <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <figure class="system-map" aria-labelledby="processor-map-title">
+            <figcaption>
+              <span id="processor-map-title">Single-cycle datapath</span>
+              <span>verified RV32I subset</span>
+            </figcaption>
+            <div class="signal-flow" aria-label="Processor flow from instruction fetch through decode and execution to memory and writeback">
+              <div class="signal-node">
+                <span>01 / FETCH</span>
+                <strong>PC + instruction</strong>
+                <small>32-bit byte-addressed flow</small>
+              </div>
+              <span class="signal-arrow" aria-hidden="true">→</span>
+              <div class="signal-node">
+                <span>02 / CONTROL</span>
+                <strong>Decode</strong>
+                <small>7 supported RV32I operations</small>
+              </div>
+              <span class="signal-arrow" aria-hidden="true">→</span>
+              <div class="signal-node">
+                <span>03 / EXECUTE</span>
+                <strong>ALU + branch</strong>
+                <small>arithmetic · address · equality</small>
+              </div>
+              <span class="signal-arrow" aria-hidden="true">→</span>
+              <div class="signal-node">
+                <span>04 / STATE</span>
+                <strong>Memory + WB</strong>
+                <small>data memory · register file</small>
+              </div>
+            </div>
+            <div class="system-map__footer">
+              <span>unit tests</span>
+              <span>integration trace</span>
+              <span>VCD waveform</span>
+            </div>
+          </figure>
+        </article>
+
+        <div class="supporting-work" aria-label="New hardware and edge AI projects">
+          <article class="support-project" aria-labelledby="fifo-title" data-reveal>
+            <div class="support-project__copy">
+              <div class="project-meta"><span>Hardware &amp; Verification</span><span>SystemVerilog</span></div>
+              <h3 id="fifo-title">FIFO + UART TX</h3>
+              <p>A parameterized single-clock FIFO and independent 8-N-1 UART transmitter, each backed by self-checking SystemVerilog testbenches. The FIFO covers ordering, wraparound, simultaneous operations, overflow and underflow; the UART verifies framing, busy behavior, reset, and multiple clocks-per-bit settings.</p>
+              <p class="project-stack">SystemVerilog · RTL · Icarus Verilog · randomized regression · VCD</p>
+              <a class="project-link" href="https://github.com/edub966/systemverilog-fifo-uart" target="_blank" rel="noreferrer">View repository <span aria-hidden="true">↗</span></a>
+            </div>
+            <figure class="pipeline-figure">
+              <figcaption>VERIFICATION PATH / REPRODUCIBLE</figcaption>
+              <div class="pipeline-stage"><span>01</span><strong>Directed cases</strong><small>reset · fill/drain · framing</small></div>
+              <div class="pipeline-line" aria-hidden="true"></div>
+              <div class="pipeline-stage"><span>02</span><strong>Seeded regression</strong><small>FIFO + UART stimulus</small></div>
+              <div class="pipeline-line" aria-hidden="true"></div>
+              <div class="pipeline-stage"><span>03</span><strong>Reference checks</strong><small>queue model · symbol timing</small></div>
+              <div class="pipeline-line" aria-hidden="true"></div>
+              <div class="pipeline-stage"><span>04</span><strong>Waveforms</strong><small>VCD inspection when needed</small></div>
+            </figure>
+          </article>
+
+          <article class="support-project" aria-labelledby="edge-ai-title" data-reveal>
+            <div class="support-project__copy">
+              <div class="project-meta"><span>Edge AI &amp; Embedded ML</span><span>Quantized inference</span></div>
+              <h3 id="edge-ai-title">Edge AI Sensor Classifier</h3>
+              <p>A six-class activity classifier built from UCI HAR inertial windows using 12 compact statistical features. A softmax linear model is exported to int8 weights and int32 accumulation for standalone C++ inference, with an ESP32 replay sketch for exported test vectors. Live sensing and on-board execution are not claimed.</p>
+              <p class="project-stack">Python · C++17 · int8 quantization · ESP32 sketch · UCI HAR</p>
+              <a class="project-link" href="https://github.com/edub966/edge-ai-sensor-classifier" target="_blank" rel="noreferrer">View repository <span aria-hidden="true">↗</span></a>
+            </div>
+            <figure class="model-figure">
+              <figcaption>Held-out test accuracy · 2,947 windows</figcaption>
+              <div class="model-row">
+                <span>Majority baseline</span>
+                <div class="model-track"><i style="--score: 18.22%"></i></div>
+                <strong>18.22%</strong>
+              </div>
+              <div class="model-row model-row--best">
+                <span>Float model</span>
+                <div class="model-track"><i style="--score: 77.37%"></i></div>
+                <strong>77.37%</strong>
+              </div>
+              <div class="model-row">
+                <span>Quantized model</span>
+                <div class="model-track"><i style="--score: 77.30%"></i></div>
+                <strong>77.30%</strong>
+              </div>
+              <p>Float/quantized prediction agreement: 98.00%. Host results only; ESP32 latency remains unmeasured.</p>
+            </figure>
+          </article>
+        </div>
 
         <article class="feature feature--catchup" aria-labelledby="catchup-title" data-reveal>
           <div class="catchup-preview" aria-label="Illustration of CatchUp chat and important message interface">
@@ -381,7 +500,7 @@
         <dl class="skills-list">
           <div>
             <dt>Hardware / Embedded</dt>
-            <dd>C++ · ESP32 · Arduino · digital logic · I2C · interrupts · PWM · sensor integration</dd>
+            <dd>SystemVerilog · C++ · RISC-V RV32I · RTL · Icarus Verilog · ESP32 · Arduino · digital logic · I2C · interrupts · PWM · sensor integration</dd>
           </div>
           <div>
             <dt>Systems / Software</dt>
@@ -389,7 +508,7 @@
           </div>
           <div>
             <dt>Data / ML</dt>
-            <dd>pandas · NumPy · scikit-learn · XGBoost · feature engineering · model evaluation · Jupyter</dd>
+            <dd>pandas · NumPy · scikit-learn · XGBoost · feature engineering · model evaluation · quantization · embedded inference · Jupyter</dd>
           </div>
         </dl>
       </div>
