@@ -138,14 +138,6 @@ button { font: inherit; color: inherit; }
   color: var(--ink-2);
 }
 
-.led {
-  width: 0.55rem;
-  height: 0.55rem;
-  background: var(--cobalt);
-  box-shadow: 0 0 0 3px var(--cobalt-wash);
-  animation: blink 2.4s steps(1, end) infinite;
-}
-@keyframes blink { 50% { opacity: 0.25; } }
 
 /* ---------- Layout helpers ---------- */
 .hero,
@@ -282,17 +274,6 @@ button { font: inherit; color: inherit; }
 .tag {
   padding: 0.15rem 0.5rem;
   border: 1px solid currentColor;
-}
-.tag--live { color: var(--cobalt); }
-.tag--live::before {
-  content: "";
-  display: inline-block;
-  width: 0.45rem;
-  height: 0.45rem;
-  margin-right: 0.45rem;
-  background: currentColor;
-  vertical-align: 0.05em;
-  animation: blink 2.4s steps(1, end) infinite;
 }
 
 .proj__body {
