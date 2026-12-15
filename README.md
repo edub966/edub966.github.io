@@ -1,41 +1,29 @@
-# Erik Woods — Engineering Portfolio
+# Erik Woods · portfolio
 
-A static, recruiter-facing portfolio for Erik Woods, a Computer Engineering student at the University of Florida. The site is built with semantic HTML, CSS, and lightweight JavaScript and is intended to publish directly through GitHub Pages.
-
-## Structure
+Personal site for Erik Woods, Computer Engineering at the University of Florida. Static HTML, CSS and a little JavaScript, published with GitHub Pages from the root of `main`.
 
 ```text
-/
-├── index.html              # Content and semantic page structure
-├── css/styles.css          # Design system and responsive layouts
-├── js/main.js              # Navigation, reveals, and project filters
-└── assets/
-    ├── favicon.svg
-    └── images/
-        └── weather-dashboard.png
+index.html            all content
+css/styles.css        design tokens, layout, responsive rules
+js/main.js            hero oscilloscope trace, scroll reveals, archive filter
+assets/favicon.svg
+assets/images/        real project figures and screenshots
 ```
 
-There is no build step and no backend. For local development, run a static server from the repository root:
+Run locally with any static server:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000`.
+## Design notes
 
-## Updating projects
+- Palette: chalk paper `#f1f2ee`, ink `#0c0d10`, one accent, cobalt `#2433ff`.
+- Type: Archivo (variable width, set very wide for display and narrow for numbers) and Martian Mono for labels, loaded from Google Fonts.
+- The hero canvas draws a square wave that relaxes into an analog signal through the name. It pauses off-screen and draws a still frame under `prefers-reduced-motion`.
 
-Flagship projects are written directly in `index.html` because their layouts are intentionally different. To update one, edit its description, decision notes, stack line, repository URL, and visual together.
+## Editing content
 
-Archive projects use repeated `.archive-row` articles. To add one:
-
-1. Copy an existing `.archive-row`.
-2. Set `data-category` to `hardware`, `systems`, `data`, or multiple space-separated categories.
-3. Update the area, title, specific one-line description, stack, accessible link label, and verified repository URL.
-4. Use `In development` only when the public repository supports that status.
-
-The filter behavior in `js/main.js` reads `data-category` automatically; no project totals or filter counts need updating.
-
-## GitHub Pages
-
-The repository is intentionally compatible with GitHub Pages publishing from the root of the `main` branch. All asset URLs are relative, so the site also works from a local static server without configuration.
+- **Featured project**: copy an `<article class="proj">` block. Each has a rule line, text column (hook, paragraph, two `readouts`, stack, link) and a visual. Keep numbers to what the repository's README or reports actually show.
+- **Archive row**: copy an `<li>` in `.rows`. `data-category` takes `hardware`, `systems`, `data`, or several separated by spaces; the filter reads it automatically.
+- **Experience**: copy an `<li class="exp__item">`.
