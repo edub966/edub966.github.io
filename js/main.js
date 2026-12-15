@@ -120,7 +120,7 @@ if ('IntersectionObserver' in window) {
       });
     });
   }, { rootMargin: '-35% 0px -60% 0px' });
-  document.querySelectorAll('#work, #archive, #experience, #contact').forEach((s) => navIO.observe(s));
+  document.querySelectorAll('#projects, #archive, #experience, #contact').forEach((s) => navIO.observe(s));
 }
 
 const year = document.querySelector('[data-year]');

@@ -15,7 +15,7 @@
   --cobalt-wash: rgba(36, 51, 255, 0.08);
 
   --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --mono: var(--sans);
 
   --pad: clamp(1.1rem, 3.2vw, 3rem);
   --max: 92rem;
@@ -63,12 +63,10 @@ ul, ol { padding: 0; list-style: none; }
 button { font: inherit; color: inherit; }
 
 .mono {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-variation-settings: "wdth" 85;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  line-height: 1.55;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.5;
 }
 
 ::selection { background: var(--cobalt); color: #fff; }
@@ -109,9 +107,7 @@ button { font: inherit; color: inherit; }
   align-items: center;
   gap: 2rem;
   font-family: var(--mono);
-  font-size: 0.72rem;
-  font-variation-settings: "wdth" 85;
-  text-transform: uppercase;
+  font-size: 0.85rem;
 }
 
 .bar__mark {
@@ -240,9 +236,7 @@ button { font: inherit; color: inherit; }
 .hero__facts div:last-child { border-bottom: 1px solid var(--rule); }
 .hero__facts dt {
   font-family: var(--mono);
-  font-size: 0.68rem;
-  font-variation-settings: "wdth" 85;
-  text-transform: uppercase;
+  font-size: 0.85rem;
   color: var(--cobalt);
   padding-top: 0.2rem;
 }
@@ -362,9 +356,7 @@ button { font: inherit; color: inherit; }
   background: var(--ink);
   color: var(--paper);
   font-family: var(--mono);
-  font-size: 0.72rem;
-  font-variation-settings: "wdth" 85;
-  text-transform: uppercase;
+  font-size: 0.85rem;
   text-decoration: none;
   transition: background 160ms ease, transform 160ms ease;
 }
@@ -407,7 +399,7 @@ button { font: inherit; color: inherit; }
   font-size: 0.9rem;
   line-height: 1.35;
 }
-.chat__msg b { display: block; font-size: 0.72rem; font-weight: 700; color: var(--mute); }
+.chat__msg b { display: block; font-size: 0.75rem; font-weight: 700; color: var(--mute); }
 .chat__msg--hit { outline: 2px solid var(--cobalt); outline-offset: 2px; }
 .chat__msg:last-child { align-self: flex-end; background: var(--ink); color: var(--paper); }
 .chat__msg:last-child b { color: #9a9ea6; }
@@ -524,8 +516,7 @@ button { font: inherit; color: inherit; }
   border: 1px solid var(--ink);
   background: transparent;
   font-family: var(--mono);
-  font-size: 0.68rem;
-  text-transform: uppercase;
+  font-size: 0.85rem;
   cursor: pointer;
 }
 .filters button:hover { background: var(--paper-2); }
@@ -613,7 +604,7 @@ button { font: inherit; color: inherit; }
   padding: clamp(3rem, 8vw, 7rem) var(--pad) 1.5rem;
 }
 .contact > * { max-width: var(--max); margin-inline: auto; }
-.contact__lead { opacity: 0.85; font-size: 0.8rem; }
+.contact__lead { opacity: 0.9; font-size: 1.05rem; }
 .contact__mail {
   display: block;
   margin-top: 1rem;
@@ -662,7 +653,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 760px) {
   body { font-size: 1rem; }
   .bar__inner { gap: 1.1rem; }
-  .bar__links { gap: 0.9rem; font-size: 0.64rem; }
+  .bar__links { gap: 0.9rem; font-size: 0.85rem; }
   .bar__status { display: none; }
   .hero__probe { display: none; }
   .hero__stage { background-size: 20% 25%; }

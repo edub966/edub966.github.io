@@ -19,7 +19,7 @@ python3 -m http.server 8000
 ## Design notes
 
 - Palette: chalk paper `#f1f2ee`, ink `#0c0d10`, one accent, cobalt `#2433ff`.
-- Type: Archivo (variable width, set very wide for display and narrow for numbers) and Martian Mono for labels, loaded from Google Fonts.
+- Type: Archivo only (variable width: very wide for display, narrow for numbers), loaded from Google Fonts.
 - The hero canvas draws a square wave that relaxes into an analog signal through the name. It pauses off-screen and draws a still frame under `prefers-reduced-motion`.
 
 ## Editing content

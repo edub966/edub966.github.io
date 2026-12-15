@@ -18,7 +18,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wdth,wght@75..100,400..500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
 
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="css/styles.css">
@@ -30,7 +30,7 @@
     <nav class="bar__inner" aria-label="Primary">
       <a class="bar__mark" href="#top" aria-label="Erik Woods, back to top">EW</a>
       <ul class="bar__links">
-        <li><a href="#work">Work</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#archive">Archive</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -52,26 +52,26 @@
       </div>
 
       <div class="hero__foot">
-        <p class="hero__intro">I like projects that cross the line between hardware and software: <strong>RTL I can verify</strong>, <strong>firmware that talks to a server</strong>, and <strong>models small enough to fit on a microcontroller</strong>.</p>
+        <p class="hero__intro">Computer Engineering student at UF, currently interning at AKIO AI. I build processors in SystemVerilog, firmware for the ESP32, and small machine learning models designed with microcontrollers in mind.</p>
 
         <dl class="hero__facts">
-          <div><dt>Now</dt><dd>Software Engineer Intern, AKIO AI<br><span>speech recognition</span></dd></div>
+          <div><dt>Now</dt><dd>AKIO AI<br><span>Software Engineer Intern</span></dd></div>
           <div><dt>Studying</dt><dd>Computer Engineering<br><span>University of Florida</span></dd></div>
-          <div><dt>Looking for</dt><dd>Summer 2027 internships<br><span>hardware · embedded · ML</span></dd></div>
+          <div><dt>Looking for</dt><dd>Summer 2027 internships<br><span>hardware, embedded, and ML</span></dd></div>
         </dl>
       </div>
     </section>
 
     <!-- ============ WORK ============ -->
-    <section class="work" id="work" aria-labelledby="work-title">
+    <section class="work" id="projects" aria-labelledby="work-title">
       <header class="section-head">
-        <h2 id="work-title" class="section-head__title">Work</h2>
-        <p class="section-head__note mono">05 selected<br>11 more below</p>
+        <h2 id="work-title" class="section-head__title">Projects</h2>
+        <p class="section-head__note mono">5 featured<br>11 more in the archive</p>
       </header>
 
       <!-- 01 CatchUp -->
       <article class="proj" aria-labelledby="p1">
-        <div class="proj__rule mono"><span>01</span><span>Systems · ML</span><span class="tag tag--live">Current project</span></div>
+        <div class="proj__rule mono"><span>01</span><span>Systems · ML</span><span>Node.js · Socket.IO</span></div>
         <div class="proj__body">
           <div class="proj__text">
             <h3 id="p1">CatchUp</h3>
@@ -142,7 +142,7 @@
           <div class="proj__text">
             <h3 id="p3">Single-Cycle RV32I Processor</h3>
             <p class="proj__hook">A CPU small enough to explain line by line.</p>
-            <p>A 32-bit single-cycle RISC-V core implementing seven RV32I instructions: ADD, SUB, ADDI, LW, SW, BEQ and JAL. Illegal encodings and misaligned accesses freeze the PC instead of doing something undefined. Independent Python encoders build the test program and its expected final state, and the unit and integration testbenches check themselves in Icarus Verilog.</p>
+            <p>A 32-bit single-cycle RISC-V core implementing seven RV32I instructions: ADD, SUB, ADDI, LW, SW, BEQ, and JAL. Illegal encodings and misaligned accesses freeze the PC instead of doing something undefined. Independent Python encoders build the test program and its expected final state, and the unit and integration testbenches check themselves in Icarus Verilog.</p>
             <dl class="readouts">
               <div><dt>7</dt><dd>instructions, decoded and tested</dd></div>
               <div><dt>26</dt><dd>cycle integration program, every register checked</dd></div>
@@ -153,7 +153,7 @@
 
           <figure class="proj__visual blueprint">
             <svg viewBox="0 0 560 330" role="img" aria-labelledby="dp-title">
-              <title id="dp-title">Datapath: PC feeds instruction memory, decode and immediate generation, register file, ALU, data memory and a writeback mux, with next-PC logic feeding back to the PC.</title>
+              <title id="dp-title">Datapath: PC feeds instruction memory, decode and immediate generation, register file, ALU, data memory, and a writeback mux, with next-PC logic feeding back to the PC.</title>
               <defs>
                 <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="currentColor"/></marker>
               </defs>
@@ -191,7 +191,7 @@
           <div class="proj__text">
             <h3 id="p4">ESP32 Wi-Fi Weather Station</h3>
             <p class="proj__hook">From a sensor pin to a browser tab.</p>
-            <p>ESP32 firmware samples a DHT22 and posts temperature, humidity, Wi-Fi signal and uptime as JSON to a Flask API. SQLite keeps the history, and the dashboard marks readings LIVE, STALE or OFFLINE by age, so a dead sensor never looks like a calm day.</p>
+            <p>ESP32 firmware samples a DHT22 and posts temperature, humidity, Wi-Fi signal, and uptime as JSON to a Flask API. SQLite keeps the history, and the dashboard marks readings LIVE, STALE, or OFFLINE by age, so a dead sensor never looks like a calm day.</p>
             <ol class="chain mono" aria-label="Data path">
               <li>DHT22</li><li>ESP32 / C++</li><li>HTTP POST</li><li>Flask + SQLite</li><li>Dashboard</li>
             </ol>
@@ -200,7 +200,7 @@
           </div>
 
           <figure class="proj__visual plate plate--screen">
-            <img src="assets/images/weather-dashboard.jpg" alt="Weather station dashboard showing temperature, humidity, Wi-Fi signal strength, uptime and device status" width="1083" height="688" loading="lazy" decoding="async">
+            <img src="assets/images/weather-dashboard.jpg" alt="Weather station dashboard showing temperature, humidity, Wi-Fi signal strength, uptime, and device status" width="1083" height="688" loading="lazy" decoding="async">
             <figcaption class="mono">The real dashboard</figcaption>
           </figure>
         </div>
@@ -213,7 +213,7 @@
           <div class="proj__text">
             <h3 id="p5">FIFO + UART Transmitter</h3>
             <p class="proj__hook">Verified before it ever touches a board.</p>
-            <p>A parameterized single-clock FIFO and an 8-N-1 UART transmitter, each with a self-checking testbench. The FIFO is compared cycle by cycle against a queue reference model through fill, drain, pointer wrap, overflow, underflow and simultaneous read/write at full and empty.</p>
+            <p>A parameterized single-clock FIFO and an 8-N-1 UART transmitter, each with a self-checking testbench. The FIFO is compared cycle by cycle against a queue reference model through fill, drain, pointer wrap, overflow, underflow, and simultaneous read/write at full and empty.</p>
             <dl class="readouts">
               <div><dt>3</dt><dd>FIFO depths regressed, including non-power-of-two</dd></div>
               <div><dt>300</dt><dd>seeded random cycles per depth</dd></div>
@@ -257,15 +257,15 @@
         <li data-category="data"><a href="https://github.com/edub966/Financial-News-Scraper" target="_blank" rel="noreferrer">
           <span class="rows__area mono">Data</span><span class="rows__name">Financial News Pipeline</span><span class="rows__desc">Scheduled collector for nine configured RSS and Atom feeds, deduplicated into SQLite with per-source reports.</span><span class="rows__stack mono">Python · feedparser · SQLite</span><span class="rows__go" aria-hidden="true">↗</span></a></li>
         <li data-category="systems"><a href="https://github.com/edub966/auth-system" target="_blank" rel="noreferrer">
-          <span class="rows__area mono">Systems</span><span class="rows__name">Authentication System</span><span class="rows__desc">Flask auth lifecycle with bcrypt, JWT refresh, role checks and token revocation.</span><span class="rows__stack mono">Flask · SQLAlchemy · JWT</span><span class="rows__go" aria-hidden="true">↗</span></a></li>
+          <span class="rows__area mono">Systems</span><span class="rows__name">Authentication System</span><span class="rows__desc">Flask auth lifecycle with bcrypt, JWT refresh, role checks, and token revocation.</span><span class="rows__stack mono">Flask · SQLAlchemy · JWT</span><span class="rows__go" aria-hidden="true">↗</span></a></li>
         <li data-category="systems"><a href="https://github.com/edub966/linear_probing_vs_double_hashing" target="_blank" rel="noreferrer">
           <span class="rows__area mono">Systems</span><span class="rows__name">Linear Probing vs. Double Hashing</span><span class="rows__desc">From-scratch C++ hash tables benchmarked on 190,000 synthetic records across five load factors.</span><span class="rows__stack mono">C++ · hashing · benchmarks</span><span class="rows__go" aria-hidden="true">↗</span></a></li>
         <li data-category="data"><a href="https://github.com/edub966/housing-price-predictor" target="_blank" rel="noreferrer">
-          <span class="rows__area mono">Data</span><span class="rows__name">Housing Price Predictor</span><span class="rows__desc">Ames housing regression comparing linear, random forest and XGBoost models.</span><span class="rows__stack mono">scikit-learn · XGBoost</span><span class="rows__go" aria-hidden="true">↗</span></a></li>
+          <span class="rows__area mono">Data</span><span class="rows__name">Housing Price Predictor</span><span class="rows__desc">Ames housing regression comparing linear, random forest, and XGBoost models.</span><span class="rows__stack mono">scikit-learn · XGBoost</span><span class="rows__go" aria-hidden="true">↗</span></a></li>
         <li data-category="systems"><a href="https://github.com/edub966/devlog-api" target="_blank" rel="noreferrer">
-          <span class="rows__area mono">Systems</span><span class="rows__name">Developer Log API</span><span class="rows__desc">Layered REST API for work sessions, summaries, streaks and peak-hour queries.</span><span class="rows__stack mono">Python · Flask · SQLite</span><span class="rows__go" aria-hidden="true">↗</span></a></li>
+          <span class="rows__area mono">Systems</span><span class="rows__name">Developer Log API</span><span class="rows__desc">Layered REST API for work sessions, summaries, streaks, and peak-hour queries.</span><span class="rows__stack mono">Python · Flask · SQLite</span><span class="rows__go" aria-hidden="true">↗</span></a></li>
         <li data-category="hardware"><a href="https://github.com/edub966/morse-transceiver" target="_blank" rel="noreferrer">
-          <span class="rows__area mono">Hardware</span><span class="rows__name">Morse Code Transceiver</span><span class="rows__desc">Calibrated button timing, state-machine decoding and LED encoding.</span><span class="rows__stack mono">C++ · Arduino</span><span class="rows__go" aria-hidden="true">↗</span></a></li>
+          <span class="rows__area mono">Hardware</span><span class="rows__name">Morse Code Transceiver</span><span class="rows__desc">Calibrated button timing, state-machine decoding, and LED encoding.</span><span class="rows__stack mono">C++ · Arduino</span><span class="rows__go" aria-hidden="true">↗</span></a></li>
         <li data-category="hardware"><a href="https://github.com/edub966/ultrasonic-distance-display" target="_blank" rel="noreferrer">
           <span class="rows__area mono">Hardware</span><span class="rows__name">Ultrasonic Distance Display</span><span class="rows__desc">Pulse-timed HC-SR04 ranging with proximity states on an I2C display.</span><span class="rows__stack mono">C++ · Arduino · I2C</span><span class="rows__go" aria-hidden="true">↗</span></a></li>
         <li data-category="hardware"><a href="https://github.com/edub966/dht22-temp-humidity-logger" target="_blank" rel="noreferrer">
@@ -273,7 +273,7 @@
         <li data-category="data systems"><a href="https://github.com/edub966/spotify-mood-analyzer" target="_blank" rel="noreferrer">
           <span class="rows__area mono">Data</span><span class="rows__name">Spotify Mood Analyzer</span><span class="rows__desc">OAuth PKCE client that turns listening metadata into explainable mood profiles.</span><span class="rows__stack mono">JavaScript · OAuth 2.0</span><span class="rows__go" aria-hidden="true">↗</span></a></li>
         <li data-category="systems"><a href="https://github.com/edub966/github-profile-analyzer" target="_blank" rel="noreferrer">
-          <span class="rows__area mono">Systems</span><span class="rows__name">GitHub Profile Analyzer</span><span class="rows__desc">Client-side API aggregation for language, repository and activity views.</span><span class="rows__stack mono">JavaScript · REST</span><span class="rows__go" aria-hidden="true">↗</span></a></li>
+          <span class="rows__area mono">Systems</span><span class="rows__name">GitHub Profile Analyzer</span><span class="rows__desc">Client-side API aggregation for language, repository, and activity views.</span><span class="rows__stack mono">JavaScript · REST</span><span class="rows__go" aria-hidden="true">↗</span></a></li>
         <li data-category="data"><a href="https://github.com/edub966/EDA-of-Top-5-European-Football-League-Data" target="_blank" rel="noreferrer">
           <span class="rows__area mono">Data</span><span class="rows__name">European Football Scoring</span><span class="rows__desc">Position-aware player scoring across Europe’s top five leagues.</span><span class="rows__stack mono">pandas · scikit-learn</span><span class="rows__go" aria-hidden="true">↗</span></a></li>
       </ul>
@@ -289,22 +289,22 @@
         <li class="exp__item">
           <p class="exp__when mono">Dec 2026 – Apr 2027<br>Orlando, FL</p>
           <div>
-            <h3>Software Engineer Intern <span>AKIO AI</span></h3>
+            <h3>AKIO AI <span>Software Engineer Intern</span></h3>
             <p>Collecting and cleaning recordings of children’s disfluent speech to build training data for phoneme recognition. Training models to improve recognition of individual speech sounds, and contributing software features to a speech-practice platform.</p>
           </div>
         </li>
         <li class="exp__item">
-          <p class="exp__when mono">IEEE<br>University of Florida</p>
+          <p class="exp__when mono">University of Florida</p>
           <div>
-            <h3>Open Project Space <span>IEEE UF</span></h3>
-            <p>Soldering, circuit debugging, ICs, PWM, transistor switching, interrupts and communication protocols. The capstone was an environmental controller combining temperature and light sensing, PWM fan control and display feedback.</p>
+            <h3>IEEE UF <span>Open Project Space</span></h3>
+            <p>Soldering, circuit debugging, ICs, PWM, transistor switching, interrupts, and communication protocols. The capstone was an environmental controller combining temperature and light sensing, PWM fan control, and display feedback.</p>
           </div>
         </li>
         <li class="exp__item">
           <p class="exp__when mono">Internship</p>
           <div>
-            <h3>Business Analyst Intern <span>VDart</span></h3>
-            <p>Reporting, workflow automation and analytics. Mostly the practice of turning vague requests into something structured enough to build.</p>
+            <h3>VDart <span>Business Analyst Intern</span></h3>
+            <p>Reporting, workflow automation, and analytics. Mostly the practice of turning vague requests into something structured enough to build.</p>
           </div>
         </li>
       </ol>
