@@ -164,8 +164,6 @@ button { font: inherit; color: inherit; }
   border-bottom: 1px solid var(--ink);
   color: var(--ink-2);
 }
-.hero__readout span:first-child { color: var(--cobalt); font-weight: 500; }
-.hero__probe { margin-left: auto; }
 
 .hero__stage {
   position: relative;
@@ -636,7 +634,6 @@ button { font: inherit; color: inherit; }
   .bar__inner { gap: 1.1rem; }
   .bar__links { gap: 0.9rem; font-size: 0.85rem; }
   .bar__status { display: none; }
-  .hero__probe { display: none; }
   .hero__stage { background-size: 20% 25%; }
   .hero__foot { grid-template-columns: 1fr; }
   .hero__facts div { grid-template-columns: 6.5rem 1fr; }
